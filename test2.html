@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <style scoped>
+    button {
+      font-weight: bold;
+    }
+  </style>
+  <body>
+    <template>
+      <button @click="count++">Count is: {{ count }}</button>
+    </template>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script setup>
+      import { ref } from "vue";
+      const count = ref(0);
+    </script>
+  </body>
+</html>

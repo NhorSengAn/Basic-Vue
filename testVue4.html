@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue-4</title>
+
+    <style>
+      #app {
+        display: inline-block;
+        padding: 10px;
+        font-size: 18px;
+
+        background-color: aquamarine;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Example with JavaScript inside {{ }}</h1>
+
+    <p>
+      The 'message' text from the Vue instance is put together with another text
+      and a JavaScript expression. The JavaScript expression creates a random
+      integer between 1 and 6.
+    </p>
+
+    <div id="app">
+      {{ message }} <br />
+      {{'Random number: ' + Math.ceil(Math.random()*6) }}
+    </div>
+  </body>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          message: "Hello world!",
+        };
+      },
+    });
+    app.mount("#app");
+  </script>
+</html>

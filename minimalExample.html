@@ -1,26 +1,23 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minimal Example</title>
+    <title>My first Vue page</title>
   </head>
   <body>
-    <div id="app">
-      <button @click="count++">Count is: {{ count }}</button>
-    </div>
-
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-    <script>
-      const { createApp, ref } = Vue;
-
-      createApp({
-        setup() {
-          return {
-            count: ref(0),
-          };
-        },
-      }).mount("#app");
-    </script>
+    <dev id="app"> {{message}} </dev>
   </body>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          message: "Hello World!",
+        };
+      },
+    });
+
+    app.mount("#app");
+  </script>
 </html>
