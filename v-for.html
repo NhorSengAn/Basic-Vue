@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V-for Directive</title>
+    <style>
+      #app > div {
+        border: solid black 1px;
+        width: 80%;
+        padding: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        list-style-type: none;
+      }
+      img {
+        width: 70px;
+        margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Example: 'v-for' to create li-tags</h1>
+
+    <p>
+      In this example 'v-for' creates an 'li' tag with the food name for each
+      food item in the Vue instance array.
+    </p>
+
+    <div id="app">
+      <ol>
+        <li v-for="x in manyFoods">{{ x }}</li>
+      </ol>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            manyFoods: [
+              "Burrito",
+              "Salad",
+              "Cake",
+              "Soup",
+              "Fish",
+              "Pizza",
+              "Rice",
+            ],
+          };
+        },
+      });
+      app.mount("#app");
+    </script>
+  </body>
+</html>
